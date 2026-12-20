@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+.venv/
+.vercel/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.DS_Store
+cloudsentinel-*.json
+scan.json

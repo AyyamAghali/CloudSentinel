@@ -1,0 +1,128 @@
+[
+  [
+    "IAM.1",
+    "IAM",
+    "Critical",
+    "Root account MFA",
+    "Register MFA for the root user and keep a second device in a separate secure location. If root credentials are centrally removed, verify that exception in AWS Organizations."
+  ],
+  [
+    "IAM.2",
+    "IAM",
+    "Critical",
+    "Root access keys",
+    "Move workloads to temporary role credentials, verify the migration, then deactivate and remove root access keys."
+  ],
+  [
+    "IAM.3",
+    "IAM",
+    "Medium",
+    "Password length",
+    "Set the account minimum password length to at least 14 characters. This check applies to IAM passwords only."
+  ],
+  [
+    "IAM.4",
+    "IAM",
+    "High",
+    "Console user MFA",
+    "Enroll an MFA device for each IAM user with a login profile or remove unneeded console access."
+  ],
+  [
+    "IAM.5",
+    "IAM",
+    "High",
+    "Unrestricted managed policies",
+    "Replace unconditional Allow statements granting all actions on all resources with specific actions and ARNs. Check attachments and permission boundaries before making changes."
+  ],
+  [
+    "S3.1",
+    "S3",
+    "High",
+    "Account public access blocks",
+    "Enable all four S3 Block Public Access settings at account level after checking existing public delivery paths."
+  ],
+  [
+    "S3.2",
+    "S3",
+    "High",
+    "Bucket public access blocks",
+    "Enable all four bucket-level blocks. Account and organization controls may already restrict access. A missing block alone does not prove exposure."
+  ],
+  [
+    "S3.3",
+    "S3",
+    "High",
+    "Public bucket policy",
+    "Review the bucket policy AWS classified as public. Limit principals and use CloudFront origin access control for public sites. Check effective account-level restrictions."
+  ],
+  [
+    "S3.4",
+    "S3",
+    "Medium",
+    "Bucket versioning",
+    "Enable versioning to preserve previous objects, then set lifecycle rules for noncurrent versions to manage cost."
+  ],
+  [
+    "EC2.1",
+    "EC2",
+    "High",
+    "Unrestricted SSH ingress",
+    "Remove 0.0.0.0/0 and ::/0 rules covering TCP 22. Use Session Manager or restrict access to an approved network. A security group rule alone does not establish reachability."
+  ],
+  [
+    "EC2.2",
+    "EC2",
+    "High",
+    "Unrestricted RDP ingress",
+    "Remove world-open rules covering TCP 3389. Route administrative access through an approved private path. Confirm which interfaces use this security group."
+  ],
+  [
+    "EC2.3",
+    "EC2",
+    "Medium",
+    "Default EBS encryption",
+    "Enable default encryption in this region. Check existing volumes separately because this setting covers new volumes."
+  ],
+  [
+    "EC2.4",
+    "EC2",
+    "High",
+    "Instance metadata protection",
+    "Require IMDSv2 tokens or disable the metadata endpoint. Validate client compatibility before enforcing this change."
+  ],
+  [
+    "RDS.1",
+    "RDS",
+    "High",
+    "Database public accessibility",
+    "Disable public accessibility and connect through private networking. Check routes and security groups separately to assess reachability."
+  ],
+  [
+    "RDS.2",
+    "RDS",
+    "High",
+    "Database storage encryption",
+    "Plan a migration via an encrypted snapshot copy, test restoration and switch traffic after validation."
+  ],
+  [
+    "RDS.3",
+    "RDS",
+    "Medium",
+    "Automated database backups",
+    "Set a nonzero backup retention period and run a restore drill. Check inherited or cluster-level settings separately."
+  ],
+  [
+    "CT.1",
+    "CloudTrail",
+    "High",
+    "Active multi-region trail",
+    "Enable logging on a multi-region trail. Verify delivery to a protected destination and management event coverage."
+  ],
+  [
+    "CT.2",
+    "CloudTrail",
+    "Medium",
+    "Log file validation",
+    "Enable log file integrity validation on the multi-region trail and periodically verify delivered digests."
+  ]
+]
