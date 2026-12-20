@@ -1,5 +1,7 @@
 import json
 import unittest
+import boto3
+from botocore.stub import Stubber
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 from botocore.exceptions import ClientError
@@ -25,6 +27,28 @@ class Checks(unittest.TestCase):
             obj.paginate.return_value = records[op]
             return obj
         self.collector.client(service).get_paginator.side_effect = paginator
+
+    def test_sdk_regional_inventory_and_missing_policy(self):
+        # Exercise the installed SDK's serializer, error shapes and paginator offline.
+        session = boto3.Session(aws_access_key_id="unit", aws_secret_access_key="unit", region_name="eu-central-1")
+        account = "123456789012"
+        s3 = session.client("s3")
+        ctl = session.client("s3control")
+        self.collector.clients.update({("s3", "eu-central-1"):s3, ("s3control", "eu-central-1"):ctl})
+        bucket = {"Bucket":"unit-inventory", "ExpectedBucketOwner":account}
+        with Stubber(s3) as stub, Stubber(ctl) as account_stub:
+            account_stub.add_client_error("get_public_access_block","NoSuchPublicAccessBlockConfiguration",
+                                          http_status_code=404,expected_params={"AccountId":account})
+            stub.add_response("list_buckets",{"Buckets":[{"Name":bucket["Bucket"]}]},{"BucketRegion":"eu-central-1"})
+            stub.add_client_error("get_public_access_block","AccessDenied",http_status_code=403,expected_params=bucket)
+            stub.add_client_error("get_bucket_policy_status","NoSuchBucketPolicy",http_status_code=404,expected_params=bucket)
+            stub.add_response("get_bucket_versioning",{"Status":"Enabled"},bucket)
+            self.collector.s3()
+            stub.assert_no_pending_responses()
+            account_stub.assert_no_pending_responses()
+        self.assertEqual({r["id"]:r["status"] for r in self.collector.rows},
+                         {"S3.1":"fail","S3.3":"pass","S3.4":"pass"})
+        self.assertEqual(self.collector.errors[0]["scope"],"S3.2")
 
     def test_ingress(self):
         rule = dict(IpProtocol="tcp", FromPort=20, ToPort=22, Ipv6Ranges=[{"CidrIpv6": "::/0"}])

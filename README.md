@@ -4,6 +4,10 @@
 
 Run 18 read-only AWS security checks, investigate failures and verify fixes across snapshots. The dashboard starts empty and only displays assessments you collect or import. No AWS keys are entered in the browser.
 
+[Open CloudSentinel](https://cloudsentinel-ivory.vercel.app) · [Security model](docs/security.md) · [Collector source](engine/scanner.py)
+
+![CloudSentinel security overview before a first scan](docs/overview.png)
+
 ## Run a scan
 
 1. In the dashboard select **Start scan**. Choose a commercial AWS region and review the [collector](engine/scanner.py) and [permission policy](public/read-only-policy.json).
